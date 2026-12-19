@@ -9,7 +9,7 @@ import logging
 import os
 from pathlib import Path
 import sqlite3
-from threading import Timer
+from threading import Lock, Timer
 from urllib.parse import urlsplit
 import webbrowser
 
@@ -20,7 +20,7 @@ from core import series_research
 ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "app/web_research"
 MAX_BODY = 12 * 1024 * 1024
-TRANSFORMS = ("level", "diff", "return", "yoy")
+TRANSFORMS = ("level", "diff", "return", "yoy", "log_return")
 MIME_TYPES = {".html": "text/html", ".js": "application/javascript", ".css": "text/css",
               ".svg": "image/svg+xml", ".json": "application/json"}
 
@@ -66,12 +66,24 @@ def _series_options(data):
 
 
 class ResearchService:
-    def __init__(self, builtins, storage: Path):
+    def __init__(self, builtins, storage: Path, *, engine_repo=None, market_repo=None, engine_python=None):
         self.builtins = {series["id"]: series for series in builtins}
         self.storage = storage
+        self._platform = None
+        self._platform_lock = Lock()
+        self._peer_options = {"engine_repo": engine_repo, "market_repo": market_repo, "engine_python": engine_python}
         storage.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with self._database() as database:
             database.execute("CREATE TABLE IF NOT EXISTS imports (id TEXT PRIMARY KEY, data TEXT NOT NULL)")
+
+    @property
+    def platform(self):
+        with self._platform_lock:
+            if self._platform is None:
+                from app.platform_service import PlatformService
+                from core.platform_bridge import PeerBridge
+                self._platform = PlatformService(self, self.storage, bridge=PeerBridge(ROOT, **self._peer_options))
+        return self._platform
 
     @contextmanager
     def _database(self):
@@ -105,6 +117,8 @@ class ResearchService:
     def dispatch(self, path, data):
         if not isinstance(data, dict):
             raise ValueError("需要 JSON 物件")
+        if path.startswith("/api/platform/"):
+            return self.platform.dispatch(path.removeprefix("/api/platform/"), data)
         if path == "/api/csv/preview":
             return series_research.preview_csv(_text(data, "text"))
         if path == "/api/csv/import":
@@ -165,7 +179,7 @@ class ResearchHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
-        with suppress(BrokenPipeError, ConnectionResetError):
+        with suppress(ConnectionError):
             self.end_headers()
             self.wfile.write(body)
 
@@ -186,6 +200,8 @@ class ResearchHandler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/api/catalog":
             self._json(200, self.server.research.catalog())
+        elif path == "/api/platform/state":
+            self._json(200, self.server.research.platform.dispatch("state", {}))
         elif path == "/vendor/plotly.js":
             self._reply(200, _plotly(), "application/javascript; charset=utf-8")
         else:
@@ -229,12 +245,16 @@ def launch_research_web(argv=None):
     parser = argparse.ArgumentParser(description="Chain Survey local research workspace")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--engine-repo", type=Path, help="Path to invest_backtest checkout")
+    parser.add_argument("--market-repo", type=Path, help="Path to market-temperature-dashboard checkout")
+    parser.add_argument("--engine-python", help="Python executable for the independent backtest engine")
     parser.add_argument("--catalog-file", type=Path,
                         default=Path(os.environ.get("CHAIN_SURVEY_CATALOG", Path.home() / ".chain-survey/catalog.sqlite3")))
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535:
         parser.error("port must be between 0 and 65535")
-    service = ResearchService(series_research.builtin_catalog(ROOT), args.catalog_file)
+    service = ResearchService(series_research.builtin_catalog(ROOT), args.catalog_file,
+        engine_repo=args.engine_repo, market_repo=args.market_repo, engine_python=args.engine_python)
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), ResearchHandler)
     except OSError:
@@ -251,6 +271,9 @@ def launch_research_web(argv=None):
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if service._platform is not None:
+                service._platform.close()
 
 
 if __name__ == "__main__":

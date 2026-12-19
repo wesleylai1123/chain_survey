@@ -28,7 +28,7 @@ from core.research_workspace import metric_label
 
 Frequency = Literal["D", "M", "Q"]
 Aggregation = Literal["last", "mean", "sum"]
-Transform = Literal["level", "diff", "return", "yoy"]
+Transform = Literal["level", "diff", "return", "yoy", "log_return"]
 _FREQUENCIES = {"D": 0, "M": 1, "Q": 2}
 _LAGS = range(-6, 7)
 _DATE_ONLY_METHODS = {
@@ -241,6 +241,8 @@ def import_csv(
             "id": f"csv:{hashlib.sha256(identity.encode('utf-8')).hexdigest()}",
             "name": column,
             "category": "Imported",
+            "acquired_at": datetime.now(timezone.utc).isoformat(),
+            "historical_vintage_status": "unknown",
             "source": source or filename,
             "unit": unit,
             "frequency": cadence,
@@ -353,7 +355,9 @@ def _market_catalog(fixtures: Path) -> list[dict]:
 
 def builtin_catalog(root: Path) -> list[dict]:
     """Load shipped historical industry, quarterly financial and market series."""
+    from core.platform_catalog import additional_catalog
     catalog = _market_catalog(root / "tests" / "fixtures" / "taiwan_official")
+    catalog.extend(additional_catalog(root))
     monthly = root / "data" / "research_workspace_snapshot.csv"
     if monthly.is_file():
         catalog.extend(_monthly_catalog(monthly))
@@ -472,7 +476,7 @@ def _prior_year(period: int, frequency: Frequency) -> int | None:
 def _transform(
     bins: dict[int, _Observation | None], frequency: Frequency, transform: Transform,
 ) -> dict[int, _Observation]:
-    if transform not in ("level", "diff", "return", "yoy"):
+    if transform not in ("level", "diff", "return", "yoy", "log_return"):
         raise ValueError(f"Unsupported transform: {transform}")
     observed = {period: point for period, point in bins.items() if point is not None}
     if transform == "level":
@@ -486,6 +490,10 @@ def _transform(
             continue
         if transform == "diff":
             value = current.value - previous.value
+        elif transform == "log_return":
+            if current.value <= 0 or previous.value <= 0:
+                continue
+            value = math.log(current.value) - math.log(previous.value)
         elif previous.value != 0:
             value = current.value / previous.value - 1
         else:

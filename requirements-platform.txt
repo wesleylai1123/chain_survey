@@ -1,0 +1,8 @@
+# Local website + independent research CLI; excludes optional desktop/PDF/AI tools.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+plotly>=5.20
+PyYAML>=6.0
+jsonschema>=4.23,<5
+rfc3339-validator==0.1.4

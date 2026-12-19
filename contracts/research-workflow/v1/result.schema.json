@@ -1,0 +1,1071 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "ResearchWorkflowResultV1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "operation": {
+      "enum": [
+        "validate",
+        "backtest"
+      ]
+    },
+    "recipe_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "blocked"
+      ]
+    },
+    "result": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "operation",
+    "recipe_hash",
+    "input_hash",
+    "status",
+    "result",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invest.local/contracts/research-workflow/v1/result.schema.json",
+  "title": "ResearchWorkflowResultV1",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "operation": {
+            "const": "backtest"
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "engine_version": {
+                "type": "string"
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "engine_version",
+              "reasons"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "operation": {
+              "const": "validate"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "result": {
+              "type": "object",
+              "properties": {
+                "engine_version": {
+                  "type": "string"
+                },
+                "method": {
+                  "enum": [
+                    "pearson",
+                    "spearman"
+                  ]
+                },
+                "expected_direction": {
+                  "enum": [
+                    "positive",
+                    "negative"
+                  ]
+                },
+                "train_end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "holdout_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "descriptive_only": {
+                  "type": "boolean"
+                },
+                "selected_candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "lag": {
+                        "type": "integer"
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "r": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "score": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "inference": {
+                        "type": "object",
+                        "properties": {
+                          "p_value": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "ci95": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "number",
+                                  "minimum": -1e+100,
+                                  "maximum": 1e+100
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "valid_draws": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "p_value",
+                          "ci95",
+                          "reasons",
+                          "valid_draws"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "p_value_by": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "lag",
+                      "n",
+                      "r",
+                      "score",
+                      "inference",
+                      "p_value_by"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "multiple_testing": {
+                  "type": "object",
+                  "properties": {
+                    "method": {
+                      "const": "BY"
+                    },
+                    "tested_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "untested_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "method",
+                    "tested_count",
+                    "untested_count"
+                  ],
+                  "additionalProperties": false
+                },
+                "folds": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "origin": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "test_start": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "test_end": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "selected_candidate": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "train_n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "test_n": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "r": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "score": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "origin",
+                      "test_start",
+                      "test_end",
+                      "selected_candidate",
+                      "train_n",
+                      "test_n",
+                      "r",
+                      "score"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "holdout": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "revealed": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "revealed"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "revealed": {
+                          "const": true
+                        },
+                        "candidate_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "n": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "r": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": -1e+100,
+                              "maximum": 1e+100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "score": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": -1e+100,
+                              "maximum": 1e+100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "inference": {
+                          "type": "object",
+                          "properties": {
+                            "p_value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "ci95": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "minimum": -1e+100,
+                                    "maximum": 1e+100
+                                  },
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "reasons": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "valid_draws": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "p_value",
+                            "ci95",
+                            "reasons",
+                            "valid_draws"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "revealed",
+                        "candidate_id",
+                        "n",
+                        "r",
+                        "score",
+                        "inference"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "engine_version",
+                "method",
+                "expected_direction",
+                "train_end",
+                "holdout_start",
+                "descriptive_only",
+                "selected_candidate",
+                "candidates",
+                "multiple_testing",
+                "folds",
+                "holdout"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "result": {
+              "type": "object",
+              "properties": {
+                "engine_version": {
+                  "type": "string"
+                },
+                "price_metadata": {
+                  "type": "object",
+                  "properties": {
+                    "instrument": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "currency": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "price_basis": {
+                      "enum": [
+                        "split_dividend_adjusted",
+                        "raw"
+                      ]
+                    },
+                    "corporate_actions_complete": {
+                      "type": "boolean"
+                    },
+                    "calendar_verified": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "test_only": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "instrument",
+                    "currency",
+                    "price_basis",
+                    "corporate_actions_complete",
+                    "calendar_verified",
+                    "source",
+                    "test_only"
+                  ],
+                  "additionalProperties": false
+                },
+                "strategy": {
+                  "type": "object",
+                  "properties": {
+                    "threshold": {
+                      "type": "number",
+                      "minimum": -1e+100,
+                      "maximum": 1e+100
+                    },
+                    "direction": {
+                      "enum": [
+                        "above",
+                        "below"
+                      ]
+                    },
+                    "initial_cash": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000000000000000.0
+                    },
+                    "commission_bps": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "slippage_bps": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "tax_bps": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "fx_bps": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "frequency": {
+                      "enum": [
+                        "D",
+                        "M"
+                      ]
+                    },
+                    "max_signal_age_days": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 36500
+                    },
+                    "risk_free_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": -1,
+                          "maximum": 10
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cash_rate": {
+                      "type": "number",
+                      "exclusiveMinimum": -1,
+                      "maximum": 10
+                    },
+                    "market_timezone": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "close_time": {
+                      "type": "string",
+                      "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+                    }
+                  },
+                  "required": [
+                    "threshold",
+                    "direction",
+                    "initial_cash",
+                    "commission_bps",
+                    "slippage_bps",
+                    "tax_bps",
+                    "fx_bps",
+                    "frequency",
+                    "max_signal_age_days",
+                    "risk_free_rate",
+                    "cash_rate",
+                    "market_timezone",
+                    "close_time"
+                  ],
+                  "additionalProperties": false
+                },
+                "curves": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "net_equity": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "gross_equity": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "drawdown": {
+                        "type": "number",
+                        "minimum": -1e+100,
+                        "maximum": 1e+100
+                      },
+                      "cash": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "holdings": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "fees": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "net_equity",
+                      "gross_equity",
+                      "drawdown",
+                      "cash",
+                      "holdings",
+                      "fees"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 2
+                },
+                "trades": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "decision_date": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "side": {
+                        "enum": [
+                          "buy",
+                          "sell"
+                        ]
+                      },
+                      "signal_date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "execution_date": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "price": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "shares": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "commission": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "slippage": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "tax": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "fx": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "cash_after": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "decision_date",
+                      "side",
+                      "signal_date",
+                      "execution_date",
+                      "price",
+                      "shares",
+                      "commission",
+                      "slippage",
+                      "tax",
+                      "fx",
+                      "cash_after"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "pending_order": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "decision_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "side": {
+                          "enum": [
+                            "buy",
+                            "sell"
+                          ]
+                        },
+                        "signal_date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "decision_date",
+                        "side",
+                        "signal_date"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "performance": {
+                  "type": "object",
+                  "properties": {
+                    "total_return": {
+                      "type": "number",
+                      "minimum": -1e+100,
+                      "maximum": 1e+100
+                    },
+                    "max_drawdown": {
+                      "type": "number",
+                      "minimum": -1e+100,
+                      "maximum": 1e+100
+                    },
+                    "annualized_volatility": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": -1e+100,
+                          "maximum": 1e+100
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sharpe": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": -1e+100,
+                          "maximum": 1e+100
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sortino": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": -1e+100,
+                          "maximum": 1e+100
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "trade_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reasons": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "total_return",
+                    "max_drawdown",
+                    "annualized_volatility",
+                    "sharpe",
+                    "sortino",
+                    "turnover",
+                    "trade_count",
+                    "reasons"
+                  ],
+                  "additionalProperties": false
+                },
+                "benchmark": {
+                  "type": "object",
+                  "properties": {
+                    "curves": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "net_equity": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "gross_equity": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "drawdown": {
+                            "type": "number",
+                            "minimum": -1e+100,
+                            "maximum": 1e+100
+                          },
+                          "cash": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "holdings": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "fees": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "net_equity",
+                          "gross_equity",
+                          "drawdown",
+                          "cash",
+                          "holdings",
+                          "fees"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 2
+                    },
+                    "trades": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "decision_date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "side": {
+                            "enum": [
+                              "buy",
+                              "sell"
+                            ]
+                          },
+                          "signal_date": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "execution_date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "price": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "shares": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "commission": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "slippage": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "tax": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "fx": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "cash_after": {
+                            "type": "number",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "decision_date",
+                          "side",
+                          "signal_date",
+                          "execution_date",
+                          "price",
+                          "shares",
+                          "commission",
+                          "slippage",
+                          "tax",
+                          "fx",
+                          "cash_after"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "performance": {
+                      "type": "object",
+                      "properties": {
+                        "total_return": {
+                          "type": "number",
+                          "minimum": -1e+100,
+                          "maximum": 1e+100
+                        },
+                        "max_drawdown": {
+                          "type": "number",
+                          "minimum": -1e+100,
+                          "maximum": 1e+100
+                        },
+                        "annualized_volatility": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": -1e+100,
+                              "maximum": 1e+100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "sharpe": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": -1e+100,
+                              "maximum": 1e+100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "sortino": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": -1e+100,
+                              "maximum": 1e+100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "turnover": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "trade_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "reasons": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "total_return",
+                        "max_drawdown",
+                        "annualized_volatility",
+                        "sharpe",
+                        "sortino",
+                        "turnover",
+                        "trade_count",
+                        "reasons"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "curves",
+                    "trades",
+                    "performance"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "engine_version",
+                "price_metadata",
+                "strategy",
+                "curves",
+                "trades",
+                "pending_order",
+                "performance",
+                "benchmark"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

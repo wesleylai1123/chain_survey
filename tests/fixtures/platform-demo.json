@@ -1,0 +1,2165 @@
+{
+  "notice": "TEST ONLY · SYNTHETIC · NOT MARKET EVIDENCE",
+  "series": [
+    {
+      "id": "platform-test-x",
+      "name": "TEST ONLY · X 操作序列",
+      "category": "Imported",
+      "source": "TEST ONLY deterministic synthetic fixture",
+      "test_only": true,
+      "unit": "index",
+      "frequency": "D",
+      "provenance": {
+        "filename": "platform-demo.json",
+        "column": "x",
+        "content_hash": "synthetic-v1"
+      },
+      "points": [
+        {
+          "date": "2024-01-02",
+          "value": 0.3,
+          "available": "2024-01-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-03",
+          "value": 0.4881241950524844,
+          "available": "2024-01-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-04",
+          "value": 0.6679852682767737,
+          "available": "2024-01-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-05",
+          "value": 0.8330413231512137,
+          "available": "2024-01-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-08",
+          "value": 0.9772380766037826,
+          "available": "2024-01-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-09",
+          "value": 1.0952273186435875,
+          "available": "2024-01-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-10",
+          "value": 1.1825601782095758,
+          "available": "2024-01-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-11",
+          "value": 1.235848235504081,
+          "available": "2024-01-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-12",
+          "value": 1.252886677279608,
+          "available": "2024-01-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-15",
+          "value": 1.2327350566498034,
+          "available": "2024-01-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-16",
+          "value": 1.1757527438727609,
+          "available": "2024-01-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-17",
+          "value": 1.0835877843288957,
+          "available": "2024-01-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-18",
+          "value": 0.9591195559333142,
+          "available": "2024-01-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-19",
+          "value": 0.806357280165948,
+          "available": "2024-01-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-22",
+          "value": 0.6302980289602104,
+          "available": "2024-01-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-23",
+          "value": 0.4367493267100625,
+          "available": "2024-01-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-24",
+          "value": 0.2321227201996155,
+          "available": "2024-01-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-25",
+          "value": 0.02320573349555223,
+          "available": "2024-01-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-26",
+          "value": -0.18307959780963728,
+          "available": "2024-01-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-29",
+          "value": -0.37992293613130623,
+          "available": "2024-01-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-30",
+          "value": -0.5608677480726467,
+          "available": "2024-01-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-31",
+          "value": -0.7200406082138394,
+          "available": "2024-01-31T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-01",
+          "value": -0.8523594625860007,
+          "available": "2024-02-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-02",
+          "value": -0.9537133714400973,
+          "available": "2024-02-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-05",
+          "value": -1.021107277611092,
+          "available": "2024-02-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-06",
+          "value": -1.0527666056702256,
+          "available": "2024-02-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-07",
+          "value": -1.0481979428434594,
+          "available": "2024-02-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-08",
+          "value": -1.0082036333155717,
+          "available": "2024-02-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-09",
+          "value": -0.9348497761476934,
+          "available": "2024-02-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-12",
+          "value": -0.8313887939159263,
+          "available": "2024-02-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-13",
+          "value": -0.7021393739775948,
+          "available": "2024-02-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-14",
+          "value": -0.5523281181520745,
+          "available": "2024-02-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-15",
+          "value": -0.38789861435993284,
+          "available": "2024-02-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-16",
+          "value": -0.21529481581188953,
+          "available": "2024-02-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-19",
+          "value": -0.04122653749628666,
+          "available": "2024-02-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-20",
+          "value": 0.12757447727860816,
+          "available": "2024-02-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-21",
+          "value": 0.2845991288129637,
+          "available": "2024-02-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-22",
+          "value": 0.4237973576988451,
+          "available": "2024-02-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-23",
+          "value": 0.5397978475760077,
+          "available": "2024-02-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-26",
+          "value": 0.628103116961554,
+          "available": "2024-02-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-27",
+          "value": 0.6852529698308889,
+          "available": "2024-02-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-28",
+          "value": 0.7089504143779202,
+          "available": "2024-02-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-29",
+          "value": 0.6981455111814927,
+          "available": "2024-02-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-01",
+          "value": 0.6530741271946412,
+          "available": "2024-03-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-04",
+          "value": 0.5752501960144216,
+          "available": "2024-03-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-05",
+          "value": 0.46741175932608464,
+          "available": "2024-03-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-06",
+          "value": 0.33342272897550024,
+          "available": "2024-03-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-07",
+          "value": 0.17813390389265732,
+          "available": "2024-03-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-08",
+          "value": 0.007208243663360314,
+          "available": "2024-03-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-11",
+          "value": -0.17308331189982346,
+          "available": "2024-03-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-12",
+          "value": -0.3560881266490482,
+          "available": "2024-03-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-13",
+          "value": -0.5350121082952701,
+          "available": "2024-03-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-14",
+          "value": -0.7031652543664122,
+          "available": "2024-03-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-15",
+          "value": -0.8542036613776638,
+          "available": "2024-03-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-18",
+          "value": -0.9823592809299795,
+          "available": "2024-03-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-19",
+          "value": -1.082649146462535,
+          "available": "2024-03-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-20",
+          "value": -1.1510565323047863,
+          "available": "2024-03-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-21",
+          "value": -1.184677515949462,
+          "available": "2024-03-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-22",
+          "value": -1.1818276587786438,
+          "available": "2024-03-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-25",
+          "value": -1.1421049550405635,
+          "available": "2024-03-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-26",
+          "value": -1.0664067720668855,
+          "available": "2024-03-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-27",
+          "value": -0.9569001599211373,
+          "available": "2024-03-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-28",
+          "value": -0.8169465863090535,
+          "available": "2024-03-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-29",
+          "value": -0.6509837922832542,
+          "available": "2024-03-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-01",
+          "value": -0.4643690070255273,
+          "available": "2024-04-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-02",
+          "value": -0.26318915026663436,
+          "available": "2024-04-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-03",
+          "value": -0.05404483867020998,
+          "available": "2024-04-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-04",
+          "value": 0.15618404498370256,
+          "available": "2024-04-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-05",
+          "value": 0.3605827976493446,
+          "available": "2024-04-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-08",
+          "value": 0.5524475744547875,
+          "available": "2024-04-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-09",
+          "value": 0.725523473023375,
+          "available": "2024-04-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-10",
+          "value": 0.874226470318525,
+          "available": "2024-04-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-11",
+          "value": 0.9938412397736243,
+          "available": "2024-04-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-12",
+          "value": 1.080687744445511,
+          "available": "2024-04-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-15",
+          "value": 1.13225062552433,
+          "available": "2024-04-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-16",
+          "value": 1.147266744305315,
+          "available": "2024-04-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-17",
+          "value": 1.1257677414962575,
+          "available": "2024-04-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-18",
+          "value": 1.0690760963049195,
+          "available": "2024-04-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-19",
+          "value": 0.979754840870616,
+          "available": "2024-04-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-22",
+          "value": 0.8615127530579619,
+          "available": "2024-04-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-23",
+          "value": 0.7190684524068747,
+          "available": "2024-04-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-24",
+          "value": 0.5579783024840019,
+          "available": "2024-04-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-25",
+          "value": 0.38443432479852896,
+          "available": "2024-04-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-26",
+          "value": 0.2050394079753358,
+          "available": "2024-04-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-29",
+          "value": 0.026567912206858668,
+          "available": "2024-04-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-30",
+          "value": -0.14427970624517295,
+          "available": "2024-04-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-01",
+          "value": -0.30111941143774873,
+          "available": "2024-05-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-02",
+          "value": -0.4381145098432771,
+          "available": "2024-05-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-03",
+          "value": -0.5501866612785322,
+          "available": "2024-05-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-06",
+          "value": -0.6331993794584976,
+          "available": "2024-05-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-07",
+          "value": -0.6841074141666189,
+          "available": "2024-05-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-08",
+          "value": -0.7010666360815525,
+          "available": "2024-05-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-09",
+          "value": -0.6835004679580214,
+          "available": "2024-05-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-10",
+          "value": -0.632120470917173,
+          "available": "2024-05-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-13",
+          "value": -0.5489003457255015,
+          "available": "2024-05-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-14",
+          "value": -0.4370042866991683,
+          "available": "2024-05-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-15",
+          "value": -0.3006722698720884,
+          "available": "2024-05-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-16",
+          "value": -0.14506640813583177,
+          "available": "2024-05-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-17",
+          "value": 0.023916091633162967,
+          "available": "2024-05-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-20",
+          "value": 0.19985663137478732,
+          "available": "2024-05-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-21",
+          "value": 0.3760478859659435,
+          "available": "2024-05-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-22",
+          "value": 0.5457370466463884,
+          "available": "2024-05-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-23",
+          "value": 0.7023708800514816,
+          "available": "2024-05-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-24",
+          "value": 0.8398337729322979,
+          "available": "2024-05-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-27",
+          "value": 0.9526701842730656,
+          "available": "2024-05-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-28",
+          "value": 1.0362834869436477,
+          "available": "2024-05-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-29",
+          "value": 1.0871040300836607,
+          "available": "2024-05-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-30",
+          "value": 1.1027203605497382,
+          "available": "2024-05-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-31",
+          "value": 1.081968867123999,
+          "available": "2024-05-31T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-03",
+          "value": 1.0249786070808269,
+          "available": "2024-06-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-04",
+          "value": 0.9331696873037101,
+          "available": "2024-06-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-05",
+          "value": 0.8092052433964396,
+          "available": "2024-06-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-06",
+          "value": 0.65689872999456,
+          "available": "2024-06-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-07",
+          "value": 0.4810798436577394,
+          "available": "2024-06-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-10",
+          "value": 0.2874238884323151,
+          "available": "2024-06-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-11",
+          "value": 0.08225070983560379,
+          "available": "2024-06-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-12",
+          "value": -0.12769958172279863,
+          "available": "2024-06-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-13",
+          "value": -0.33550604162239905,
+          "available": "2024-06-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-14",
+          "value": -0.5343128737984141,
+          "available": "2024-06-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-17",
+          "value": -0.7175731275432018,
+          "available": "2024-06-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        }
+      ]
+    },
+    {
+      "id": "platform-test-y",
+      "name": "TEST ONLY · Y 操作序列",
+      "category": "Imported",
+      "source": "TEST ONLY deterministic synthetic fixture",
+      "test_only": true,
+      "unit": "index",
+      "frequency": "D",
+      "provenance": {
+        "filename": "platform-demo.json",
+        "column": "y",
+        "content_hash": "synthetic-v1"
+      },
+      "points": [
+        {
+          "date": "2024-01-02",
+          "value": 0.44,
+          "available": "2024-01-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-03",
+          "value": 0.423424164563321,
+          "available": "2024-01-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-04",
+          "value": 0.5269435974995103,
+          "available": "2024-01-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-05",
+          "value": 0.6012357600463196,
+          "available": "2024-01-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-08",
+          "value": 0.6526033687901587,
+          "available": "2024-01-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-09",
+          "value": 0.6895759230076836,
+          "available": "2024-01-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-10",
+          "value": 0.7208677982082113,
+          "available": "2024-01-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-11",
+          "value": 0.753379169879412,
+          "available": "2024-01-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-12",
+          "value": 0.7905911915837702,
+          "available": "2024-01-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-15",
+          "value": 0.8316381617905464,
+          "available": "2024-01-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-16",
+          "value": 0.871223256013189,
+          "available": "2024-01-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-17",
+          "value": 0.9004001708036367,
+          "available": "2024-01-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-18",
+          "value": 0.9080947895699083,
+          "available": "2024-01-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-19",
+          "value": 0.8831134776804935,
+          "available": "2024-01-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-22",
+          "value": 0.8162991545002094,
+          "available": "2024-01-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-23",
+          "value": 0.7024672110818622,
+          "available": "2024-01-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-24",
+          "value": 0.5417856291552893,
+          "available": "2024-01-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-25",
+          "value": 0.3403521092451313,
+          "available": "2024-01-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-26",
+          "value": 0.10985110373548629,
+          "available": "2024-01-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-29",
+          "value": -0.13367608027875166,
+          "available": "2024-01-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-30",
+          "value": -0.37176932110181193,
+          "available": "2024-01-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-01-31",
+          "value": -0.5859001904941739,
+          "available": "2024-01-31T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-01",
+          "value": -0.7598704589972579,
+          "available": "2024-02-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-02",
+          "value": -0.881884843105625,
+          "available": "2024-02-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-05",
+          "value": -0.9459760519431106,
+          "available": "2024-02-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-06",
+          "value": -0.9525645921836428,
+          "available": "2024-02-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-07",
+          "value": -0.9080755802812669,
+          "available": "2024-02-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-08",
+          "value": -0.8236869499126473,
+          "available": "2024-02-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-09",
+          "value": -0.7134228616973184,
+          "available": "2024-02-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-12",
+          "value": -0.5919098759474095,
+          "available": "2024-02-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-13",
+          "value": -0.4721645115554193,
+          "available": "2024-02-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-14",
+          "value": -0.36377089522714723,
+          "available": "2024-02-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-15",
+          "value": -0.2717381189630617,
+          "available": "2024-02-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-16",
+          "value": -0.19621028085595005,
+          "available": "2024-02-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-19",
+          "value": -0.13305746246155753,
+          "available": "2024-02-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-20",
+          "value": -0.07522720573741262,
+          "available": "2024-02-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-21",
+          "value": -0.014608136428488877,
+          "available": "2024-02-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-22",
+          "value": 0.055928491273079695,
+          "available": "2024-02-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-23",
+          "value": 0.1406731127772331,
+          "available": "2024-02-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-26",
+          "value": 0.2397401614745268,
+          "available": "2024-02-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-27",
+          "value": 0.3484929014608289,
+          "available": "2024-02-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-28",
+          "value": 0.45784636961166575,
+          "available": "2024-02-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-02-29",
+          "value": 0.55541517400832,
+          "available": "2024-02-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-01",
+          "value": 0.627328958188194,
+          "available": "2024-03-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-04",
+          "value": 0.6604233028134255,
+          "available": "2024-03-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-05",
+          "value": 0.644446923906778,
+          "available": "2024-03-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-06",
+          "value": 0.5739184996825284,
+          "available": "2024-03-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-07",
+          "value": 0.44931973771051015,
+          "available": "2024-03-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-08",
+          "value": 0.2774167219360436,
+          "available": "2024-03-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-11",
+          "value": 0.07064184495540901,
+          "available": "2024-03-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-12",
+          "value": -0.1543793629755668,
+          "available": "2024-03-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-13",
+          "value": -0.37893351305944695,
+          "available": "2024-03-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-14",
+          "value": -0.5846312666280838,
+          "available": "2024-03-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-15",
+          "value": -0.7557510163788784,
+          "available": "2024-03-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-18",
+          "value": -0.8811513424251142,
+          "available": "2024-03-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-19",
+          "value": -0.9554603565989653,
+          "available": "2024-03-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-20",
+          "value": -0.9793686374275747,
+          "available": "2024-03-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-21",
+          "value": -0.9589989135448923,
+          "available": "2024-03-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-22",
+          "value": -0.9044757754177968,
+          "available": "2024-03-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-25",
+          "value": -0.8279477049397213,
+          "available": "2024-03-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-26",
+          "value": -0.7414003544267107,
+          "available": "2024-03-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-27",
+          "value": -0.6546300681378399,
+          "available": "2024-03-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-28",
+          "value": -0.5737153009964909,
+          "available": "2024-03-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-03-29",
+          "value": -0.5002362171553243,
+          "available": "2024-03-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-01",
+          "value": -0.4313640022345749,
+          "available": "2024-04-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-02",
+          "value": -0.3607928088874675,
+          "available": "2024-04-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-03",
+          "value": -0.28034357000966226,
+          "available": "2024-04-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-04",
+          "value": -0.18195411878803225,
+          "available": "2024-04-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-05",
+          "value": -0.05970330143584218,
+          "available": "2024-04-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-08",
+          "value": 0.08849078034187888,
+          "available": "2024-04-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-09",
+          "value": 0.2598052842264006,
+          "available": "2024-04-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-10",
+          "value": 0.44628202980471376,
+          "available": "2024-04-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-11",
+          "value": 0.6354947410746431,
+          "available": "2024-04-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-12",
+          "value": 0.8120265804343587,
+          "available": "2024-04-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-15",
+          "value": 0.959533609017994,
+          "available": "2024-04-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-16",
+          "value": 1.0630694444196422,
+          "available": "2024-04-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-17",
+          "value": 1.1112992286325514,
+          "available": "2024-04-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-18",
+          "value": 1.0982450222708464,
+          "available": "2024-04-18T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-19",
+          "value": 1.0242777410038935,
+          "available": "2024-04-19T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-22",
+          "value": 0.8961908143123292,
+          "available": "2024-04-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-23",
+          "value": 0.7263381472235279,
+          "available": "2024-04-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-24",
+          "value": 0.5309694428366959,
+          "available": "2024-04-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-25",
+          "value": 0.3280247206472053,
+          "available": "2024-04-25T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-26",
+          "value": 0.1347357505152251,
+          "available": "2024-04-26T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-29",
+          "value": -0.03458898637413893,
+          "available": "2024-04-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-04-30",
+          "value": -0.17025197708207165,
+          "available": "2024-04-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-01",
+          "value": -0.26807209566293555,
+          "available": "2024-05-01T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-02",
+          "value": -0.3293831475480693,
+          "available": "2024-05-02T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-03",
+          "value": -0.3601509519960965,
+          "available": "2024-05-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-06",
+          "value": -0.36937928188206814,
+          "available": "2024-05-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-07",
+          "value": -0.36709079171631903,
+          "available": "2024-05-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-08",
+          "value": -0.36223665893508694,
+          "available": "2024-05-08T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-09",
+          "value": -0.36089693878880297,
+          "available": "2024-05-09T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-10",
+          "value": -0.3650813454607747,
+          "available": "2024-05-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-13",
+          "value": -0.3723361361874235,
+          "available": "2024-05-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-14",
+          "value": -0.3762243984043292,
+          "available": "2024-05-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-15",
+          "value": -0.3675974308164266,
+          "available": "2024-05-15T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-16",
+          "value": -0.3364390409179242,
+          "available": "2024-05-16T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-17",
+          "value": -0.2739651458509651,
+          "available": "2024-05-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-20",
+          "value": -0.17461470389689843,
+          "available": "2024-05-20T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-21",
+          "value": -0.03758255040493544,
+          "available": "2024-05-21T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-22",
+          "value": 0.1323821217354618,
+          "available": "2024-05-22T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-23",
+          "value": 0.3250681390934965,
+          "available": "2024-05-23T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-24",
+          "value": 0.525795514653314,
+          "available": "2024-05-24T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-27",
+          "value": 0.7171702115373286,
+          "available": "2024-05-27T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-28",
+          "value": 0.8813343404383208,
+          "available": "2024-05-28T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-29",
+          "value": 1.0023618860846972,
+          "available": "2024-05-29T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-30",
+          "value": 1.0684234837518332,
+          "available": "2024-05-30T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-05-31",
+          "value": 1.0733788528880226,
+          "available": "2024-05-31T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-03",
+          "value": 1.0175465404771096,
+          "available": "2024-06-03T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-04",
+          "value": 0.9075326778436043,
+          "available": "2024-06-04T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-05",
+          "value": 0.7551517779462061,
+          "available": "2024-06-05T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-06",
+          "value": 0.5756182801051156,
+          "available": "2024-06-06T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-07",
+          "value": 0.3853036114069678,
+          "available": "2024-06-07T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-10",
+          "value": 0.1994209137780942,
+          "available": "2024-06-10T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-11",
+          "value": 0.03000728110715023,
+          "available": "2024-06-11T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-12",
+          "value": -0.11547975919437072,
+          "available": "2024-06-12T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-13",
+          "value": -0.23473976117223194,
+          "available": "2024-06-13T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-14",
+          "value": -0.33030843932244885,
+          "available": "2024-06-14T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        },
+        {
+          "date": "2024-06-17",
+          "value": -0.40841637542980014,
+          "available": "2024-06-17T08:00:00+08:00",
+          "timing": "exact_release_timestamp"
+        }
+      ]
+    }
+  ],
+  "recipe": {
+    "name": "TEST ONLY · 訊號與交易操作範例",
+    "mechanism": "合成 X 領先合成 Y 一期。只驗證平台操作、時序切分與成本計算，不支持投資結論。",
+    "expected_direction": "positive",
+    "analysis": {
+      "x": "platform-test-x",
+      "y": "platform-test-y",
+      "frequency": "D",
+      "aggregation": "last",
+      "x_transform": "level",
+      "y_transform": "level",
+      "lag": 1,
+      "window": 12,
+      "strict": false,
+      "start": null,
+      "end": null
+    },
+    "candidate_lags": [
+      0,
+      1,
+      3
+    ],
+    "validation": {
+      "method": "pearson",
+      "train_end": "2024-04-10",
+      "holdout_start": "2024-05-15",
+      "fold_size": 8,
+      "min_train": 20,
+      "inference": {
+        "assumption": "unknown",
+        "block_size": 5,
+        "iterations": 200,
+        "seed": 42
+      }
+    },
+    "strategy": {
+      "threshold": 0,
+      "direction": "above",
+      "initial_cash": 1000000,
+      "commission_bps": 10,
+      "slippage_bps": 5,
+      "tax_bps": 0,
+      "fx_bps": 0,
+      "frequency": "D",
+      "max_signal_age_days": 45,
+      "risk_free_rate": null,
+      "cash_rate": 0,
+      "market_timezone": "Asia/Taipei",
+      "close_time": "13:30:00"
+    },
+    "execution_data_id": null,
+    "settings": {
+      "series": [
+        {
+          "id": "platform-test-x",
+          "transform": "level"
+        },
+        {
+          "id": "platform-test-y",
+          "transform": "level"
+        }
+      ],
+      "x": "platform-test-x",
+      "y": "platform-test-y",
+      "frequency": "D",
+      "aggregation": "last",
+      "start": "",
+      "end": "",
+      "xTransform": "level",
+      "yTransform": "level",
+      "lag": 1,
+      "window": 12,
+      "strict": false
+    }
+  },
+  "execution_data": {
+    "prices": [
+      {
+        "date": "2024-01-02",
+        "open": 100.0,
+        "close": 100.25
+      },
+      {
+        "date": "2024-01-03",
+        "open": 100.28955660167435,
+        "close": 100.53595279340173
+      },
+      {
+        "date": "2024-01-04",
+        "open": 100.57645924616173,
+        "close": 100.81214791254382
+      },
+      {
+        "date": "2024-01-05",
+        "open": 100.85808605678973,
+        "close": 101.07627218370116
+      },
+      {
+        "date": "2024-01-08",
+        "open": 101.131878930132,
+        "close": 101.32627210981974
+      },
+      {
+        "date": "2024-01-09",
+        "open": 101.39537445786131,
+        "close": 101.56037024433256
+      },
+      {
+        "date": "2024-01-10",
+        "open": 101.64623370394688,
+        "close": 101.77707519175979
+      },
+      {
+        "date": "2024-01-11",
+        "open": 101.8822704772547,
+        "close": 101.97518544531984
+      },
+      {
+        "date": "2024-01-12",
+        "open": 102.10147775779794,
+        "close": 102.15378742427079
+      },
+      {
+        "date": "2024-01-15",
+        "open": 102.30205195720103,
+        "close": 102.31224821001143
+      },
+      {
+        "date": "2024-01-16",
+        "open": 102.48241472012288,
+        "close": 102.45020359654899
+      },
+      {
+        "date": "2024-01-17",
+        "open": 102.64123200310677,
+        "close": 102.56754216485744
+      },
+      {
+        "date": "2024-01-18",
+        "open": 102.77743020023654,
+        "close": 102.66438615970131
+      },
+      {
+        "date": "2024-01-19",
+        "open": 102.89020912067436,
+        "close": 102.74106999024082
+      },
+      {
+        "date": "2024-01-22",
+        "open": 102.97905166121096,
+        "close": 102.79811719153531
+      },
+      {
+        "date": "2024-01-23",
+        "open": 103.04373005690783,
+        "close": 102.83621667309903
+      },
+      {
+        "date": "2024-01-24",
+        "open": 103.08430863427525,
+        "close": 102.85619904392726
+      },
+      {
+        "date": "2024-01-25",
+        "open": 103.10114303370588,
+        "close": 102.85901374264877
+      },
+      {
+        "date": "2024-01-26",
+        "open": 103.09487591056363,
+        "close": 102.84570761913461
+      },
+      {
+        "date": "2024-01-29",
+        "open": 103.06642916689123,
+        "close": 102.81740551308971
+      },
+      {
+        "date": "2024-01-30",
+        "open": 103.01699280763918,
+        "close": 102.77529325949432
+      },
+      {
+        "date": "2024-01-31",
+        "open": 102.94801055611894,
+        "close": 102.72060342427946
+      },
+      {
+        "date": "2024-02-01",
+        "open": 102.8611624025584,
+        "close": 102.65460394064809
+      },
+      {
+        "date": "2024-02-02",
+        "open": 102.75834429670914,
+        "close": 102.57858968147848
+      },
+      {
+        "date": "2024-02-05",
+        "open": 102.6416452299773,
+        "close": 102.49387687078155
+      },
+      {
+        "date": "2024-02-06",
+        "open": 102.51332198410466,
+        "close": 102.40180011162622
+      },
+      {
+        "date": "2024-02-07",
+        "open": 102.37577185163316,
+        "close": 102.30371169344494
+      },
+      {
+        "date": "2024-02-08",
+        "open": 102.2315036579023,
+        "close": 102.20098274195793
+      },
+      {
+        "date": "2024-02-09",
+        "open": 102.08310743485983,
+        "close": 102.09500569339427
+      },
+      {
+        "date": "2024-02-12",
+        "open": 101.93322311326317,
+        "close": 101.98719751393614
+      },
+      {
+        "date": "2024-02-13",
+        "open": 101.78450861171349,
+        "close": 101.87900304739173
+      },
+      {
+        "date": "2024-02-14",
+        "open": 101.63960770825645,
+        "close": 101.77189786030787
+      },
+      {
+        "date": "2024-02-15",
+        "open": 101.50111808291103,
+        "close": 101.66738996458085
+      },
+      {
+        "date": "2024-02-16",
+        "open": 101.37155991742254,
+        "close": 101.56701983284945
+      },
+      {
+        "date": "2024-02-19",
+        "open": 101.25334543179926,
+        "close": 101.47235818050181
+      },
+      {
+        "date": "2024-02-20",
+        "open": 101.14874972586966,
+        "close": 101.38500106820322
+      },
+      {
+        "date": "2024-02-21",
+        "open": 101.0598832783214,
+        "close": 101.30656197795062
+      },
+      {
+        "date": "2024-02-22",
+        "open": 100.98866643564837,
+        "close": 101.23866063066606
+      },
+      {
+        "date": "2024-02-23",
+        "open": 100.93680619937851,
+        "close": 101.18290844059979
+      },
+      {
+        "date": "2024-02-26",
+        "open": 100.90577559217384,
+        "close": 101.14089063725613
+      },
+      {
+        "date": "2024-02-27",
+        "open": 100.89679585222096,
+        "close": 101.11414522480841
+      },
+      {
+        "date": "2024-02-28",
+        "open": 100.91082167114327,
+        "close": 101.10413908750007
+      },
+      {
+        "date": "2024-02-29",
+        "open": 100.94852965387551,
+        "close": 101.1122416827672
+      },
+      {
+        "date": "2024-03-01",
+        "open": 101.010310139996,
+        "close": 101.13969688731021
+      },
+      {
+        "date": "2024-03-04",
+        "open": 101.09626248537818,
+        "close": 101.18759367087223
+      },
+      {
+        "date": "2024-03-05",
+        "open": 101.20619386119637,
+        "close": 101.2568363642156
+      },
+      {
+        "date": "2024-03-06",
+        "open": 101.33962158480274,
+        "close": 101.34811535837655
+      },
+      {
+        "date": "2024-03-07",
+        "open": 101.49577895430072,
+        "close": 101.46187911897734
+      },
+      {
+        "date": "2024-03-08",
+        "open": 101.67362451628716,
+        "close": 101.59830842012242
+      },
+      {
+        "date": "2024-03-11",
+        "open": 101.8718546547372,
+        "close": 101.75729369589445
+      },
+      {
+        "date": "2024-03-12",
+        "open": 102.08891934885922,
+        "close": 101.93841637318802
+      },
+      {
+        "date": "2024-03-13",
+        "open": 102.32304090944262,
+        "close": 102.14093498789319
+      },
+      {
+        "date": "2024-03-14",
+        "open": 102.57223546721671,
+        "close": 102.3637767984016
+      },
+      {
+        "date": "2024-03-15",
+        "open": 102.8343369534737,
+        "close": 102.60553549799431
+      },
+      {
+        "date": "2024-03-18",
+        "open": 103.107023283083,
+        "close": 102.86447549356366
+      },
+      {
+        "date": "2024-03-19",
+        "open": 103.3878444234012,
+        "close": 103.1385430656849
+      },
+      {
+        "date": "2024-03-20",
+        "open": 103.6742520097869,
+        "close": 103.42538455823612
+      },
+      {
+        "date": "2024-03-21",
+        "open": 103.96363014973295,
+        "close": 103.72237156899315
+      },
+      {
+        "date": "2024-03-22",
+        "open": 104.25332704326284,
+        "close": 104.02663293068689
+      },
+      {
+        "date": "2024-03-25",
+        "open": 104.54068703736911,
+        "close": 104.33509308990303
+      },
+      {
+        "date": "2024-03-26",
+        "open": 104.82308272702676,
+        "close": 104.64451631401995
+      },
+      {
+        "date": "2024-03-27",
+        "open": 105.09794671475035,
+        "close": 104.95155598913406
+      },
+      {
+        "date": "2024-03-28",
+        "open": 105.36280264479191,
+        "close": 105.25280811943023
+      },
+      {
+        "date": "2024-03-29",
+        "open": 105.61529513684394,
+        "close": 105.54486800518036
+      },
+      {
+        "date": "2024-04-01",
+        "open": 105.85321825741528,
+        "close": 105.82438896648746
+      },
+      {
+        "date": "2024-04-02",
+        "open": 106.07454218472282,
+        "close": 106.08814189642787
+      },
+      {
+        "date": "2024-04-03",
+        "open": 106.27743774477968,
+        "close": 106.33307437308922
+      },
+      {
+        "date": "2024-04-04",
+        "open": 106.46029852209188,
+        "close": 106.556368037075
+      },
+      {
+        "date": "2024-04-05",
+        "open": 106.62176027769424,
+        "close": 106.75549295044823
+      },
+      {
+        "date": "2024-04-08",
+        "open": 106.76071743980359,
+        "close": 106.92825769502932
+      },
+      {
+        "date": "2024-04-09",
+        "open": 106.876336467754,
+        "close": 107.07285404178926
+      },
+      {
+        "date": "2024-04-10",
+        "open": 106.968065927673,
+        "close": 107.18789512724561
+      },
+      {
+        "date": "2024-04-11",
+        "open": 107.03564315810615,
+        "close": 107.27244620491227
+      },
+      {
+        "date": "2024-04-12",
+        "open": 107.07909744501734,
+        "close": 107.32604719682449
+      },
+      {
+        "date": "2024-04-15",
+        "open": 107.09874966778574,
+        "close": 107.34872644812606
+      },
+      {
+        "date": "2024-04-16",
+        "open": 107.09520842047868,
+        "close": 107.34100528224059
+      },
+      {
+        "date": "2024-04-17",
+        "open": 107.06936265528593,
+        "close": 107.30389316035901
+      },
+      {
+        "date": "2024-04-18",
+        "open": 107.02237093703965,
+        "close": 107.23887346162901
+      },
+      {
+        "date": "2024-04-19",
+        "open": 106.95564743870979,
+        "close": 107.1478801141022
+      },
+      {
+        "date": "2024-04-22",
+        "open": 106.87084484715814,
+        "close": 107.03326551570682
+      },
+      {
+        "date": "2024-04-23",
+        "open": 106.76983438578351,
+        "close": 106.8977603838968
+      },
+      {
+        "date": "2024-04-24",
+        "open": 106.65468319553977,
+        "close": 106.74442635705542
+      },
+      {
+        "date": "2024-04-25",
+        "open": 106.52762934774097,
+        "close": 106.57660233547591
+      },
+      {
+        "date": "2024-04-26",
+        "open": 106.39105479069381,
+        "close": 106.39784569058139
+      },
+      {
+        "date": "2024-04-29",
+        "open": 106.24745655717317,
+        "close": 106.21186958440384
+      },
+      {
+        "date": "2024-04-30",
+        "open": 106.09941658077908,
+        "close": 106.02247772436775
+      },
+      {
+        "date": "2024-05-01",
+        "open": 105.94957048602922,
+        "close": 105.83349792907364
+      },
+      {
+        "date": "2024-05-02",
+        "open": 105.80057572944618,
+        "close": 105.6487158978742
+      },
+      {
+        "date": "2024-05-03",
+        "open": 105.65507947674348,
+        "close": 105.47181056029348
+      },
+      {
+        "date": "2024-05-06",
+        "open": 105.51568660440523,
+        "close": 105.3062923313749
+      },
+      {
+        "date": "2024-05-07",
+        "open": 105.38492821244935,
+        "close": 105.15544551734578
+      },
+      {
+        "date": "2024-05-08",
+        "open": 105.26523102898659,
+        "close": 105.02227600489005
+      },
+      {
+        "date": "2024-05-09",
+        "open": 105.15888807640637,
+        "close": 104.90946522992256
+      },
+      {
+        "date": "2024-05-10",
+        "open": 105.0680309537716,
+        "close": 104.8193312618408
+      },
+      {
+        "date": "2024-05-13",
+        "open": 104.99460407046656,
+        "close": 104.75379766114618
+      },
+      {
+        "date": "2024-05-14",
+        "open": 104.94034114255744,
+        "close": 104.71437057688753
+      },
+      {
+        "date": "2024-05-15",
+        "open": 104.906744235972,
+        "close": 104.70212435070398
+      },
+      {
+        "date": "2024-05-16",
+        "open": 104.89506560982106,
+        "close": 104.71769569163709
+      },
+      {
+        "date": "2024-05-17",
+        "open": 104.90629257933556,
+        "close": 104.76128628566333
+      },
+      {
+        "date": "2024-05-20",
+        "open": 104.94113558139361,
+        "close": 104.83267351127887
+      },
+      {
+        "date": "2024-05-21",
+        "open": 105.00001958689859,
+        "close": 104.93122875238569
+      },
+      {
+        "date": "2024-05-22",
+        "open": 105.08307896381419,
+        "close": 105.0559426367311
+      },
+      {
+        "date": "2024-05-23",
+        "open": 105.19015585295077,
+        "close": 105.20545638625774
+      },
+      {
+        "date": "2024-05-24",
+        "open": 105.3208020761363,
+        "close": 105.37809834832528
+      },
+      {
+        "date": "2024-05-27",
+        "open": 105.4742845537063,
+        "close": 105.57192468653963
+      },
+      {
+        "date": "2024-05-28",
+        "open": 105.64959416582727,
+        "close": 105.78476314875742
+      },
+      {
+        "date": "2024-05-29",
+        "open": 105.84545795053944,
+        "close": 106.01425879877534
+      },
+      {
+        "date": "2024-05-30",
+        "open": 106.0603544910716,
+        "close": 106.25792059746689
+      },
+      {
+        "date": "2024-05-31",
+        "open": 106.29253230642901,
+        "close": 106.51316774803475
+      },
+      {
+        "date": "2024-06-03",
+        "open": 106.54003102295238,
+        "close": 106.77737477713106
+      },
+      {
+        "date": "2024-06-04",
+        "open": 106.8007050709308,
+        "close": 107.04791440660433
+      },
+      {
+        "date": "2024-06-05",
+        "open": 107.07224961982787,
+        "close": 107.32219737660452
+      },
+      {
+        "date": "2024-06-06",
+        "open": 107.35222843862184,
+        "close": 107.59770850615287
+      },
+      {
+        "date": "2024-06-07",
+        "open": 107.63810334448874,
+        "close": 107.87203841798913
+      },
+      {
+        "date": "2024-06-10",
+        "open": 107.9272648838593,
+        "close": 108.14291050610396
+      },
+      {
+        "date": "2024-06-11",
+        "open": 108.21706387498222,
+        "close": 108.40820288215197
+      },
+      {
+        "date": "2024-06-12",
+        "open": 108.50484343071442,
+        "close": 108.66596519612722
+      },
+      {
+        "date": "2024-06-13",
+        "open": 108.78797107445212,
+        "close": 108.91443038249922
+      },
+      {
+        "date": "2024-06-14",
+        "open": 109.06387056099238,
+        "close": 109.15202153086989
+      },
+      {
+        "date": "2024-06-17",
+        "open": 109.33005301768038,
+        "close": 109.37735421583241
+      }
+    ],
+    "price_metadata": {
+      "instrument": "TEST ONLY",
+      "currency": "TWD",
+      "source": "TEST ONLY synthetic prices",
+      "price_basis": "split_dividend_adjusted",
+      "corporate_actions_complete": true,
+      "calendar_verified": true,
+      "test_only": true
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 chain_survey is the main research product in a three-repository investment research stack.
 
+New: the [local data research platform](docs/local-data-platform.md) connects data exploration, immutable hypothesis versions, chronological validation and actual long/cash strategy backtests in the browser. Start with `.\run-platform.ps1` (Windows) or `bash run-platform.sh` (macOS/Linux). Use the matching invest_backtest workflow engine checkout; the website shows peer health and actionable data blockers. Research and results stay local. The clearly labeled TEST ONLY example exercises the complete workflow without claiming investment evidence.
+
 New: [Multi-asset / ETF Research Lab](docs/multi-asset-research.md) compares stocks, passive/active ETFs and FX through a separate point-in-time JSON service. Launch with `python app/main.py --multi-asset`; supply sourced data or use clearly labeled TEST ONLY fixtures for offline previews. Existing ABF analysis remains on its original entry points.
 
 Capture official Taiwan data for 0050, 00981A and USD/TWD, then replay the saved snapshot offline. The Official Data tab shows unadjusted quotes and payout dates. The ninth tab, 「淨值與基準」, shows same-date closing premiums or discounts to NAV and two independent total-return index references. Desktop captures include this context by default. CLI captures opt in with `--include-etf-context`, and older snapshots still replay. ETF total return and investment cash flows require complete adjustment and distribution data. [Taiwan official data guide](docs/taiwan-official-data.md)

@@ -1,7 +1,7 @@
 export const DEFAULT_IDS = ['pcb_revenue_yoy', 'abf_company_revenue_yoy::3037.TW'];
 export const FREQUENCIES = { D: '日', M: '月', Q: '季' };
 export const AGGREGATIONS = { last: '期末值', mean: '平均', sum: '加總' };
-export const TRANSFORMS = { level: '原值', diff: '期差', return: '期變動率', yoy: '年增率' };
+export const TRANSFORMS = { level: '原值', diff: '期差', return: '期變動率', yoy: '年增率', log_return: '對數報酬' };
 export const BASE_TRANSFORM = 'level';
 export const MAX_SERIES = 12;
 export const CATEGORIES = {
@@ -98,6 +98,7 @@ export function yearsEarlier(isoDate, years) {
 export const isFraction = transform => transform === 'return' || transform === 'yoy';
 
 export function measure(unit, transform) {
+  if (transform === 'log_return') return { unit: '對數比率', kind: 'number', format: ',.6~g' };
   if (isFraction(transform)) return { unit: '%', kind: 'fraction', format: '.2%', axisFormat: '.1%' };
   if (unit === '%' && transform === 'diff') {
     return { unit: '百分點', kind: 'points', format: ',.2~f', suffix: ' 個百分點' };
@@ -109,7 +110,7 @@ export function measure(unit, transform) {
 export function seriesName(series) {
   const names = {
     cbc_usd_twd: '美元／新台幣銀行間收盤匯率',
-    twse_0050_close: '元大台灣 50（0050）收盤價',
+    twse_0050_close: '元大台灣 50（0050）未調整收盤價',
   };
   const company = /^(quarterly_revenue|quarterly_gross_profit)::(.+)$/.exec(series.id);
   if (company) return `${company[2]} · 單季${company[1] === 'quarterly_revenue' ? '營收' : '毛利'}`;
