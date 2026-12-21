@@ -1,0 +1,475 @@
+{
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "ResearchWorkflowRequestV1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "operation": {
+      "enum": [
+        "validate",
+        "backtest"
+      ]
+    },
+    "recipe_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config": {
+      "type": "object"
+    },
+    "inputs": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "operation",
+    "recipe_hash",
+    "input_hash",
+    "config",
+    "inputs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://invest.local/contracts/research-workflow/v1/request.schema.json",
+  "title": "ResearchWorkflowRequestV1",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "validate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "pearson",
+                  "spearman"
+                ]
+              },
+              "expected_direction": {
+                "enum": [
+                  "positive",
+                  "negative"
+                ]
+              },
+              "train_end": {
+                "type": "string",
+                "format": "date"
+              },
+              "holdout_start": {
+                "type": "string",
+                "format": "date"
+              },
+              "fold_size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              "min_train": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 100000
+              },
+              "reveal_holdout": {
+                "type": "boolean"
+              },
+              "inference": {
+                "type": "object",
+                "properties": {
+                  "assumption": {
+                    "enum": [
+                      "unknown",
+                      "stationary_weak_dependence"
+                    ]
+                  },
+                  "block_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "iterations": {
+                    "type": "integer",
+                    "minimum": 20,
+                    "maximum": 2000
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "method",
+              "expected_direction",
+              "train_end",
+              "holdout_start"
+            ],
+            "additionalProperties": false
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "lag": {
+                      "type": "integer",
+                      "minimum": -36500,
+                      "maximum": 36500
+                    },
+                    "samples": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "x_date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "y_date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "x": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": -1e+100,
+                                "maximum": 1e+100
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "y": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "minimum": -1e+100,
+                                "maximum": 1e+100
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "x_available": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "y_available": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "label_start": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "label_end": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "x_timing": {
+                            "type": "string"
+                          },
+                          "y_timing": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "x_date",
+                          "y_date",
+                          "x",
+                          "y",
+                          "label_start",
+                          "label_end"
+                        ],
+                        "additionalProperties": true
+                      },
+                      "maxItems": 100000
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "lag",
+                    "samples"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 100
+              },
+              "provenance": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "candidates"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "strategy": {
+                "type": "object",
+                "properties": {
+                  "threshold": {
+                    "type": "number",
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "direction": {
+                    "enum": [
+                      "above",
+                      "below"
+                    ]
+                  },
+                  "initial_cash": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000000000000000.0
+                  },
+                  "commission_bps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "slippage_bps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "tax_bps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "fx_bps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "frequency": {
+                    "enum": [
+                      "D",
+                      "M"
+                    ]
+                  },
+                  "max_signal_age_days": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 36500
+                  },
+                  "risk_free_rate": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": -1,
+                        "maximum": 10
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "cash_rate": {
+                    "type": "number",
+                    "exclusiveMinimum": -1,
+                    "maximum": 10
+                  },
+                  "market_timezone": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "close_time": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "signal_points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": -1e+100,
+                      "maximum": 1e+100
+                    },
+                    "available": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "value",
+                    "available",
+                    "verified"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 100000
+              },
+              "prices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "open": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000000000000.0
+                    },
+                    "close": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1000000000000.0
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "open",
+                    "close"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 100000
+              },
+              "price_metadata": {
+                "type": "object",
+                "properties": {
+                  "instrument": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "price_basis": {
+                    "enum": [
+                      "split_dividend_adjusted",
+                      "raw"
+                    ]
+                  },
+                  "corporate_actions_complete": {
+                    "type": "boolean"
+                  },
+                  "calendar_verified": {
+                    "type": "boolean"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "test_only": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "provenance": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "signal_points",
+              "prices",
+              "price_metadata"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

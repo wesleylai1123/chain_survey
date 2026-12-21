@@ -5,6 +5,7 @@ import {
 } from './model.js';
 import { drawPlot, lagsSpec, observePlots, rollingSpec, scatterSpec, trendSpec, zoomPlot } from './plots.js';
 import { byId, element, icon, icons, request, setOptions, status, textButton } from './ui.js';
+import { setupPlatform } from './platform.js';
 
 const catalogItems = byId('catalog-items');
 const search = byId('catalog-search');
@@ -569,6 +570,9 @@ function setTab(tab) {
 }
 
 function startApp() {
+  setupPlatform({ getSettings: () => structuredClone(settings),
+    getAnalysis: () => analysisPayload(settings, BASE_TRANSFORM), getCatalog: () => [...catalog.values()],
+    restoreSettings: restoreGroup, reloadCatalog: () => loadCatalog(), notify });
   icons();
   observePlots([mainPlot, ...Object.values(details).flatMap(detail => detail.plot ? [detail.plot] : [])]);
   syncControls();
