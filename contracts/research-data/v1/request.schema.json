@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research-platform.local/contracts/research-data/v1/request.schema.json",
+  "title": "ResearchDataRequestV1",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "ResearchDataRequestV1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "operation": {
+      "enum": [
+        "catalog",
+        "health",
+        "preview",
+        "import",
+        "chart",
+        "analyze",
+        "prepare",
+        "matrix"
+      ]
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "operation",
+    "input_hash",
+    "payload"
+  ],
+  "additionalProperties": false
+}

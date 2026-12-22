@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research-platform.local/contracts/research-data/v1/result.schema.json",
+  "title": "ResearchDataResultV1",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "ResearchDataResultV1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "operation": {
+      "enum": [
+        "catalog",
+        "health",
+        "preview",
+        "import",
+        "chart",
+        "analyze",
+        "prepare",
+        "matrix"
+      ]
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed"
+      ]
+    },
+    "result": {
+      "type": "object"
+    },
+    "error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "contract",
+    "schema_version",
+    "operation",
+    "input_hash",
+    "status",
+    "result",
+    "error"
+  ],
+  "additionalProperties": false
+}
