@@ -27,9 +27,12 @@ def launch_research_web(argv=None):
         print(str(error),file=sys.stderr)
         raise SystemExit(2) from error
     arguments=list(sys.argv[1:] if argv is None else argv)
-    legacy=Path.home()/'.chain-survey/catalog.sqlite3'
-    if not any(item=='--catalog-file' or item.startswith('--catalog-file=') for item in arguments) and not os.environ.get('RESEARCH_PLATFORM_CATALOG') and not os.environ.get('CHAIN_SURVEY_CATALOG') and legacy.is_file():
-        arguments.extend(['--catalog-file',str(legacy)])
+    if not any(item=='--catalog-file' or item.startswith('--catalog-file=') for item in arguments) and not os.environ.get('RESEARCH_PLATFORM_CATALOG') and not os.environ.get('CHAIN_SURVEY_CATALOG'):
+        try:
+            legacy=Path.home()/'.chain-survey/catalog.sqlite3'
+        except RuntimeError:
+            legacy=None
+        if legacy is not None and legacy.is_file():arguments.extend(['--catalog-file',str(legacy)])
     raise SystemExit(subprocess.call([sys.executable,str(root/'scripts/run_platform.py'),*arguments],cwd=root))
 
 
