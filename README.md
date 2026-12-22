@@ -1,99 +1,18 @@
-# Fundamental Alpha Research Platform
+# Fundamental Research
 
-chain_survey is the main research product in a three-repository investment research stack.
+Fundamental Research is the company, industry, product and evidence component of [Research Platform](https://github.com/wesleylai1123/research-platform). The former repository name `chain_survey` remains a compatibility alias. Install and launch the complete product from Research Platform.
 
-New: the [local data research platform](docs/local-data-platform.md) connects data exploration, immutable hypothesis versions, chronological validation and actual long/cash strategy backtests in the browser. Start with `.\run-platform.ps1` (Windows) or `bash run-platform.sh` (macOS/Linux). Use the matching invest_backtest workflow engine checkout; the website shows peer health and actionable data blockers. Research and results stay local. The clearly labeled TEST ONLY example exercises the complete workflow without claiming investment evidence.
+The parent platform owns the website, research database, hypothesis versions, jobs and reports. This component owns source-backed datasets, calendar transformations, descriptive samples and fundamental domain models. Research Engine performs chronological inference and strategy simulations; Market Context supplies macro and regime context.
 
-New: [Multi-asset / ETF Research Lab](docs/multi-asset-research.md) compares stocks, passive/active ETFs and FX through a separate point-in-time JSON service. Launch with `python app/main.py --multi-asset`; supply sourced data or use clearly labeled TEST ONLY fixtures for offline previews. Existing ABF analysis remains on its original entry points.
+## Product and component entrypoints
 
-Capture official Taiwan data for 0050, 00981A and USD/TWD, then replay the saved snapshot offline. The Official Data tab shows unadjusted quotes and payout dates. The ninth tab, 「淨值與基準」, shows same-date closing premiums or discounts to NAV and two independent total-return index references. Desktop captures include this context by default. CLI captures opt in with `--include-etf-context`, and older snapshots still replay. ETF total return and investment cash flows require complete adjustment and distribution data. [Taiwan official data guide](docs/taiwan-official-data.md)
+- Complete website: follow [Research Platform](https://github.com/wesleylai1123/research-platform).
+- Stateless data CLI: `python scripts/research_data_service.py --request REQUEST.json --output RESULT.json`, or `--stdio` for one JSON request/response.
+- Data interface: [Research data service](docs/research-data-service.md).
+- Existing `python app/main.py`, `run-platform.ps1` and `run-platform.sh` web entries delegate to the parent. Set `RESEARCH_PLATFORM_ROOT` when it is not a sibling checkout.
+- Existing desktop flags, ABF/domain analyses and source capture/replay remain supported below.
 
-ABF's audited Company × Product reference slice now has a [machine-readable semantics contract and Level/Change comparison](docs/abf-semantics-validation.md). Open **Semantics & Stability** in the ABF Research Lab or run `python scripts/run_abf_semantics_validation.py` to export independent upside/downside evidence, explicit proxy/PIT limitations and calibration prerequisites.
-
-The platform is built around one idea:
-
-> Do not start from price prediction. Start from where industry profit is moving, identify the operating driver, connect it to products and companies, validate the relation point-in-time, and only then translate it into earnings and investment hypotheses.
-
-Core causal chain:
-
-~~~
-Industry / demand evidence
-        ↓
-Demand / supply state
-        ↓
-Industry driver
-        ↓
-Product economics
-        ↓
-Company exposure
-        ↓
-Revenue / margin / EPS
-        ↓
-Turnaround / inflection
-        ↓
-Expectation gap
-        ↓
-Valuation / strategy validation
-~~~
-
-## Repository roles
-
-| Repository | Responsibility | What it should NOT become |
-| --- | --- | --- |
-| chain_survey | Fundamental research, evidence, causal drivers, product economics, company impact, turnaround, research runs | A generic trading/backtest framework |
-| invest_backtest | Strategy validation, walk-forward, costs, portfolio/risk, performance | A second copy of fundamental research logic |
-| market-temperature-dashboard | Macro / market-regime context and risk state | A company-level stock picker |
-
-Target contract flow:
-
-~~~
-market-temperature-dashboard
-        │
-        │ MarketRegimeV1
-        ▼
-chain_survey
-        │
-        │ ResearchSignalV1 / ValidatedDriver
-        ▼
-invest_backtest
-        │
-        │ BacktestResultV1
-        ▼
-research feedback
-~~~
-
-chain_survey remains the main research workspace.
-
----
-
-## What is implemented today
-
-### Browser research platform
-
-`./run.sh` (macOS/Linux) or `.\run.ps1` (Windows) opens a local browser workspace.
-Search the indicator library, combine built-in series with CSV columns from separate files,
-and save chart groups. Select two series for Pearson, Spearman, rolling and lead/lag
-analysis. The CSV download contains the exact aligned observations.
-
-Use CSV dates such as `2026-01-31`, `2026-01` or `2026Q1`. Choose the date
-column, numeric columns and optional availability column. Set the native frequency when
-full dates should be interpreted at a specific frequency. ISO timestamps without a
-time zone are interpreted as UTC. CSV imports are kept under
-`~/.chain-survey/catalog.sqlite3`. Named chart groups are stored in the browser for
-the local address. Keep the same port to continue using saved groups.
-
-Choose the comparison frequency and the last, mean or sum aggregation.
-Transformations run after aggregation. A positive lag compares an earlier X
-period to a later Y period. Strict release-time matching requires verified
-release timing for both sides. A date-only release is treated as a full-day
-interval. Strict mode requires the latest possible X release to be at or before
-the earliest possible Y release. The
-shipped history includes availability estimates and replay snapshots.
-The browser state indicates these limits.
-
-The service listens on loopback. Use `./run.sh --no-browser` to start it and
-open the printed URL manually, or pass `--port 8766` for a specific port.
-Use `./run.sh --desktop` to open the previous **相關性研究** desktop window.
+The data service exposes catalog, CSV preview/import, charts, pair analysis, frozen sample preparation and matrices. It does not own a SQLite research database or launch a second website. Source publication/acquisition limits, unknown historical vintages, immutable fixtures and TEST ONLY labels retain their meanings.
 
 ### Monthly correlation desktop workspace
 

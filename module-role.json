@@ -1,0 +1,9 @@
+{
+  "role": "data",
+  "name": "Fundamental Research",
+  "repository": "wesleylai1123/fundamental-research",
+  "legacy_repository_alias": "wesleylai1123/chain_survey",
+  "platform": "https://github.com/wesleylai1123/research-platform",
+  "visibility": "public",
+  "entrypoints": ["scripts/research_data_service.py", "app/main.py"]
+}
