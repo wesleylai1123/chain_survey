@@ -27,6 +27,7 @@ def launch_research_web(argv=None):
         print(str(error),file=sys.stderr)
         raise SystemExit(2) from error
     arguments=list(sys.argv[1:] if argv is None else argv)
+    arguments=[item for item in arguments if item != '--web']
     if not any(item=='--catalog-file' or item.startswith('--catalog-file=') for item in arguments) and not os.environ.get('RESEARCH_PLATFORM_CATALOG') and not os.environ.get('CHAIN_SURVEY_CATALOG'):
         try:
             legacy=Path.home()/'.chain-survey/catalog.sqlite3'

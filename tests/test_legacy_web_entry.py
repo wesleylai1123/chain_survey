@@ -13,9 +13,10 @@ class LegacyEntryTests(unittest.TestCase):
             script=root/'scripts/run_platform.py';script.write_text('pass',encoding='utf-8')
             with patch('app.research_web.os.environ',{'RESEARCH_PLATFORM_ROOT':str(root)}),patch('app.research_web.subprocess.call',return_value=0) as run:
                 self.assertEqual(find_platform(),root.resolve())
-                with self.assertRaises(SystemExit) as finished:launch_research_web(['--port','8780','--no-browser'])
+                with self.assertRaises(SystemExit) as finished:launch_research_web(['--web','--port','8780','--no-browser'])
                 self.assertEqual(finished.exception.code,0)
                 self.assertEqual(run.call_args.args[0][2:5],['--port','8780','--no-browser'])
+                self.assertNotIn('--web', run.call_args.args[0])
 
     def test_bad_explicit_platform_is_not_replaced_silently(self):
         with patch('app.research_web.os.environ',{'RESEARCH_PLATFORM_ROOT':'missing-platform'}):
