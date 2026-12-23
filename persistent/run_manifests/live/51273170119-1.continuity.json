@@ -1,0 +1,38 @@
+{
+  "schema_version": "PipelineContinuityV1",
+  "pipeline": "live",
+  "validated_at": "2026-12-23T07:16:29.335372+00:00",
+  "status": "DEGRADED",
+  "checks": [
+    {
+      "name": "live_previously_healthy_sources_present",
+      "passed": true,
+      "severity": "DEGRADED",
+      "detail": "lost=none"
+    },
+    {
+      "name": "live_sources_using_stale_fallback",
+      "passed": false,
+      "severity": "DEGRADED",
+      "detail": "stale=['tpex_monthly_revenue']"
+    },
+    {
+      "name": "live_row_count_not_collapsed",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "current=11 baseline=11 ratio=1.000"
+    },
+    {
+      "name": "live_row_count_reasonable",
+      "passed": true,
+      "severity": "DEGRADED",
+      "detail": "current=11 baseline=11 ratio=1.000"
+    },
+    {
+      "name": "live_latest_availability_not_regressed",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "regressed=none"
+    }
+  ]
+}
