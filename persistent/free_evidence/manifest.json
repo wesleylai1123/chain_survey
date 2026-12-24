@@ -5,7 +5,7 @@
       "latest_snapshot": "raw/twse_monthly_revenue/20261218T063106Z-2b189d647b7f.json",
       "collected_at": "2026-12-18T06:31:06.814445+00:00",
       "fetch_collected_at": "2026-12-18T06:31:06.814445+00:00",
-      "last_verified_at": "2026-12-23T07:11:23.220517+00:00",
+      "last_verified_at": "2026-12-24T07:22:01.486322+00:00",
       "source": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
     },
     "tpex_monthly_revenue": {
@@ -13,33 +13,33 @@
       "latest_snapshot": "raw/tpex_monthly_revenue/20261217T071441Z-65de78d852f2.json",
       "collected_at": "2026-12-17T07:14:41.020706+00:00",
       "fetch_collected_at": "2026-12-17T07:14:41.020706+00:00",
-      "last_verified_at": "2026-12-22T07:31:18.817957+00:00",
+      "last_verified_at": "2026-12-24T07:22:02.518910+00:00",
       "source": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"
     },
     "moea_export_orders_info_comm": {
-      "sha256": "8fece118d74656035bb1e553b1fccc2871ab8d96506f679111d64ac54cfce974",
-      "latest_snapshot": "raw/moea_export_orders_info_comm/20261223T071452Z-8fece118d746.json",
+      "sha256": "8be361e4b2930a3af7fe162ac7cf5a8dcb5edadea1b0e29ba7aac6ee66d72004",
+      "latest_snapshot": "raw/moea_export_orders_info_comm/20261224T072203Z-8be361e4b293.csv",
       "collected_at": "2026-12-23T07:14:52.974600+00:00",
-      "fetch_collected_at": "2026-12-23T07:14:52.974600+00:00",
-      "last_verified_at": "2026-12-23T07:14:52.974600+00:00",
-      "source": "https://nstatdb.dgbas.gov.tw/dgbasAll/webMain.aspx?sdmx/A050106010/2.9..M&startTime=1984-M1&endTime=2026-M11",
+      "fetch_collected_at": "2026-12-24T07:22:03.779161+00:00",
+      "last_verified_at": "2026-12-24T07:22:03.779161+00:00",
+      "source": "https://service.moea.gov.tw/EE520/opendata/%E7%B6%93%E6%BF%9F%E9%83%A8%E7%B5%B1%E8%A8%88%E8%99%95_%E5%A4%96%E9%8A%B7%E8%A8%82%E5%96%AE_%E8%B3%87%E8%A8%8A%E9%80%9A%E8%A8%8A%E7%94%A2%E5%93%81.csv",
       "observation_sha256": "ca5f5b8de785c5a3a040b1f9dbfbc9fabfd76eb6fc9c9ec7af6a06aa67685337"
     },
     "moea_export_orders_electronics": {
-      "sha256": "df53e063addeac872d434f3ae0f4674297b3eb8be1c1e60d90c45c6362326858",
-      "latest_snapshot": "raw/moea_export_orders_electronics/20261223T071627Z-df53e063adde.json",
+      "sha256": "b4f91c012099ae315a3e09f8ec4919690bb7b81eba58ef341158a6b8f71c2374",
+      "latest_snapshot": "raw/moea_export_orders_electronics/20261224T072204Z-b4f91c012099.csv",
       "collected_at": "2026-12-23T07:16:27.212966+00:00",
-      "fetch_collected_at": "2026-12-23T07:16:27.212966+00:00",
-      "last_verified_at": "2026-12-23T07:16:27.212966+00:00",
-      "source": "https://nstatdb.dgbas.gov.tw/dgbasAll/webMain.aspx?sdmx/A050106010/2.6..M&startTime=1984-M1&endTime=2026-M11",
+      "fetch_collected_at": "2026-12-24T07:22:04.629927+00:00",
+      "last_verified_at": "2026-12-24T07:22:04.629927+00:00",
+      "source": "https://service.moea.gov.tw/EE520/opendata/%E7%B6%93%E6%BF%9F%E9%83%A8%E7%B5%B1%E8%A8%88%E8%99%95_%E5%A4%96%E9%8A%B7%E8%A8%82%E5%96%AE_%E9%9B%BB%E5%AD%90%E7%94%A2%E5%93%81.csv",
       "observation_sha256": "432ff30e868f090743e21d1e2144bfbc610772092663446e48381ee6bfcf5fc8"
     },
     "tpca_monthly_industry": {
-      "sha256": "5383bc3eaa1c659e5e4284cc6a4c8ea3a60ad1e37e5541962b27c97661b63621",
-      "latest_snapshot": "raw/tpca_monthly_industry/20261222T015043Z-5383bc3eaa1c.html",
-      "collected_at": "2026-12-22T01:50:43.845051+00:00",
-      "fetch_collected_at": "2026-12-22T01:50:43.845051+00:00",
-      "last_verified_at": "2026-12-23T07:16:28.826494+00:00",
+      "sha256": "1b35694bcd9bcacbcd658891eb7d823737050b4e7c1e9c513d3684cfcdd47593",
+      "latest_snapshot": "raw/tpca_monthly_industry/20261224T072206Z-1b35694bcd9b.html",
+      "collected_at": "2026-12-24T07:22:06.419385+00:00",
+      "fetch_collected_at": "2026-12-24T07:22:06.419385+00:00",
+      "last_verified_at": "2026-12-24T07:22:06.419385+00:00",
       "source": "https://www.tpca.org.tw/web/list_news.php?menu_no=312&mod_no=184"
     }
   }
