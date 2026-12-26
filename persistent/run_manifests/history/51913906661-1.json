@@ -1,0 +1,92 @@
+{
+  "schema_version": "ResearchPipelineRunV1",
+  "pipeline_run_id": "51913906661-1",
+  "pipeline": "free_evidence_history",
+  "status": "PASS",
+  "code_revision": "4e3b44d16be597aa00176b379ae02090ba140213",
+  "run_attempt": "1",
+  "generated_at": "2026-12-26T07:17:37.978252+00:00",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data/history/mops_abf_monthly_revenue_history.csv",
+      "exists": true,
+      "bytes": 23819,
+      "sha256": "6bb7c9c9d4e9346afaffa6c2b0f649d913832416e1cc1f37b24c5be963901c1e"
+    },
+    {
+      "path": "data/history/tpca_industry_history.csv",
+      "exists": true,
+      "bytes": 49437,
+      "sha256": "f15df1a4c707abaa31eddbc452976fafe05408d8fccd2988420a53d3acbdfe12"
+    },
+    {
+      "path": "data/history/trendforce_public_price_history.csv",
+      "exists": true,
+      "bytes": 16545,
+      "sha256": "29ec272cce0ceaa732028f13db69a460cef6c5148ec964db3b8145d211f0d926"
+    },
+    {
+      "path": "data/history/free_industry_history_panel.csv",
+      "exists": true,
+      "bytes": 101576,
+      "sha256": "0b4029f1a34dd63ede2f485e40e1babad019738f11863e9a76a6c4e1ec7b29d0"
+    },
+    {
+      "path": "data/history/free_industry_history_coverage.csv",
+      "exists": true,
+      "bytes": 1158,
+      "sha256": "29caf8d62c10a6a102f90903d03cd12863b168b691799b58d160bc954f5cc30b"
+    },
+    {
+      "path": "artifacts/history_pipeline_validation.json",
+      "exists": true,
+      "bytes": 1022,
+      "sha256": "18e50094510450e3039c0c69a9ae63c750c9e511ef5dc6be0952b4a3fc6cec3e"
+    }
+  ],
+  "checks": [
+    {
+      "name": "history_multiple_sources",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "3"
+    },
+    {
+      "name": "history_abf_three_companies",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "3"
+    },
+    {
+      "name": "history_abf_min_periods",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "35"
+    },
+    {
+      "name": "history_tpca_min_periods",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "35"
+    },
+    {
+      "name": "history_trendforce_nonempty",
+      "passed": true,
+      "severity": "DEGRADED",
+      "detail": "64"
+    },
+    {
+      "name": "history_no_future_leakage",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "published_at >= period_date"
+    },
+    {
+      "name": "history_coverage_nonempty",
+      "passed": true,
+      "severity": "FAIL",
+      "detail": "11"
+    }
+  ]
+}
